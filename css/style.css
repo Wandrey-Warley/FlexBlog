@@ -1,3 +1,6 @@
+/* FlexBlog — estilos da página única.
+   Layout todo em Flexbox, com container de 960px centralizado nas seções.
+   Fonte Nunito (Google Fonts), carregada no <head> do index.html. */
 body,
 h1,
 h2,
@@ -22,10 +25,13 @@ img {
   display: block;
   max-width: 100%;
 }
+/* border-box em tudo: padding e borda contam dentro da largura,
+   o que evita que os cards de Flexbox estourem o container. */
 * {
   box-sizing: border-box;
 }
-/*Super Info*/
+/* Barra superior (superinfo): fundo azul escuro, itens lado a lado
+   com Flexbox e quebra de linha em telas pequenas. */
 .superinfo-bg {
   background: #122ab2;
   color: white;
@@ -46,7 +52,8 @@ img {
   color: white;
 }
 
-/*Menu*/
+/* Menu principal: fundo azul, logo à esquerda e links à direita,
+   alinhados com Flexbox (space-between). */
 
 .menu-bg {
   background: #2c70ff;
@@ -81,7 +88,7 @@ img {
   color: #122ab2;
 }
 
-/*Introdução*/
+/* Título principal: fonte grande (3em) e largura limitada ao container. */
 .introducao {
   font-size: 3em;
   line-height: 1;
@@ -89,7 +96,8 @@ img {
   margin: 0px auto;
   padding: 60px 10px;
 }
-/*Sobre*/
+/* Sobre: texto (flex 2) + 2 imagens (flex 1), com borda azul em cima
+   e embaixo para separar a seção. */
 
 .sobre {
   border-top: 2px solid #122ab2;
@@ -105,7 +113,7 @@ img {
   margin: 0 10px;
 }
 
-.sobre-info h1 {
+.sobre-info h2 {
   font-size: 3em;
   margin-bottom: 0.5em;
 }
@@ -120,14 +128,15 @@ img {
   margin: 0 10px;
 }
 
-/*Produtos*/
+/* Produtos: 3 cards em Flexbox, alinhados pela base (flex-end) para
+   os títulos ficarem na mesma linha apesar das imagens diferentes. */
 
 .produtos {
   max-width: 960px;
   margin: 60px auto;
 }
 
-.produtos h1 {
+.produtos h2 {
   font-size: 3em;
   margin: 0 10px 60px 10px;
 }
@@ -156,7 +165,8 @@ img {
 .blue {
   border-top: 8px solid #66d9eb;
 }
-/*Preço*/
+/* Preços: 3 planos em Flexbox sobre fundo cinza; cada card tem largura
+   mínima de 260px para não esmagar em telas pequenas. */
 .preco {
   background: #f7f7f7;
   padding: 60px;
@@ -244,7 +254,8 @@ img {
   }
 }
 
-/*Qualidade*/
+/* Qualidade: 6 itens em Flexbox; a barra colorida antes de cada <h2>
+   vem do ::before e muda de cor a cada 3 itens (nth-of-type). */
 .qualidade {
   max-width: 960px;
   margin: 60px auto;
@@ -282,7 +293,9 @@ img {
   line-height: 1.4;
   color: #7c7c7c;
 }
-/*Newsletter*/
+/* Newsletter: o padding lateral usa calc() para centralizar o conteúdo
+   em 960px — ver o media query abaixo, porque esse calc fica negativo
+   em telas menores que 960px. */
 
 .newsletter {
   background: #f7f7f7;
@@ -291,12 +304,20 @@ img {
   flex-wrap: wrap;
 }
 
+/* Abaixo de 960px o calc() acima fica negativo (padding negativo é
+   inválido), então o padding lateral passa a ser fixo de 10px. */
+@media (max-width: 960px) {
+  .newsletter {
+    padding: 60px 10px;
+  }
+}
+
 .newsletter-info {
   flex: 1 1 240px;
   margin: 0 10px;
 }
 
-.newsletter-info h1 {
+.newsletter-info h2 {
   font-size: 3em;
   color: #a4a4a4;
 }
@@ -349,7 +370,7 @@ img {
     font-size: 1.5em;
   }
 }
-/*Footer*/
+/* Rodapé: altura fixa de 200px, texto centralizado com Flexbox. */
 .footer {
   height: 200px;
   display: flex;

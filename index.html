@@ -1,12 +1,15 @@
-<html>
+<!DOCTYPE html>
+<html lang="pt-BR">
   <head>
     <title>FlexBlog</title>
     <meta charset="utf-8" />
     <meta
       name="viewport"
-      content="width= device-width, initial-scale=1, shrink-to-fit=no"
+      content="width=device-width, initial-scale=1, shrink-to-fit=no"
     />
-    <link rel="preconnect" href="https://fonts.gstatic.com" />
+    <meta name="description" content="FlexBlog — layout de blog feito com Flexbox: sobre, produtos, preços e qualidade." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
       href="https://fonts.googleapis.com/css2?family=Nunito:ital,wght@0,400;0,700;1,400&display=swap"
       rel="stylesheet"
@@ -14,6 +17,7 @@
     <link rel="stylesheet" type="text/css" href="css/style.css" />
   </head>
   <body>
+    <!-- Barra superior: horário, telefone e endereço — fica acima do menu -->
     <div class="superinfo-bg">
       <div class="superinfo">
         <p>Seg / Sex - 08:00 às 18:00</p>
@@ -22,6 +26,7 @@
       </div>
     </div>
 
+    <!-- Menu principal: logo + âncoras para as seções da página -->
     <header class="menu-bg">
       <div class="menu">
         <div class="menu-logo">
@@ -38,14 +43,16 @@
       </div>
     </header>
 
+    <!-- Título principal da página (único h1) -->
     <h1 class="introducao">
       Novos valores e<br />
       Propriedades de CSS
     </h1>
 
+    <!-- Sobre: texto + 2 imagens, em Flexbox -->
     <section class="sobre" id="sobre">
       <div class="sobre-info">
-        <h1>Sobre</h1>
+        <h2>Sobre</h2>
         <p>
           O que temos que ter sempre em mente é que a determinação clara de
           objetivos afeta positivamente a correta previsão das condições
@@ -58,29 +65,31 @@
         </p>
       </div>
       <div class="sobre-img">
-        <img src="img/sobre1.jpg" alt="Sobre1" />
+        <img src="img/sobre1.jpg" alt="Sobre" />
       </div>
       <div class="sobre-img">
-        <img src="img/sobre2.jpg" alt="Sobre2" />
+        <img src="img/sobre2.jpg" alt="Sobre" loading="lazy" />
       </div>
     </section>
+    <!-- Produtos: 3 cards (Purple, Pink, Blue) em Flexbox -->
     <section class="produtos" id="produtos">
-      <h1>Produtos</h1>
+      <h2>Produtos</h2>
       <div class="produtos-container">
         <div class="produtos-item purple">
           <h2>Purple</h2>
-          <img src="img/produtos1.jpg" alt="Produtos1" />
+          <img src="img/produtos1.jpg" alt="Produto Purple" loading="lazy" />
         </div>
         <div class="produtos-item pink">
           <h2>Pink</h2>
-          <img src="img/produtos2.jpg" alt="Produtos2" />
+          <img src="img/produtos2.jpg" alt="Produto Pink" loading="lazy" />
         </div>
         <div class="produtos-item blue">
           <h2>Blue</h2>
-          <img src="img/produtos3.jpg" alt="Produtos3" />
+          <img src="img/produtos3.jpg" alt="Produto Blue" loading="lazy" />
         </div>
       </div>
     </section>
+    <!-- Preços: 3 planos (Cobre, Prata, Ouro) em Flexbox -->
     <section class="preco" id="preco">
       <div class="preco-item">
         <h2>Cobre</h2>
@@ -126,6 +135,7 @@
       </div>
     </section>
 
+    <!-- Qualidade: 6 itens em Flexbox, com a barra colorida do ::before -->
     <section class="qualidade" id="qualidade">
       <div class="qualidade-item">
         <h2>Inteligente</h2>
@@ -153,7 +163,7 @@
         <h2>Transparente</h2>
         <p>
           O que temos que ter sempre em mente é que a determinação clara de
-          objetivos afeta positivamente a correta previsãoo
+          objetivos afeta positivamente a correta previsão
         </p>
       </div>
       <div class="qualidade-item">
@@ -172,16 +182,18 @@
         </p>
       </div>
     </section>
+    <!-- Newsletter: formulário de e-mail (sem backend — só validação no navegador) -->
     <section class="newsletter">
       <div class="newsletter-info">
-        <h1>Newsletter</h1>
+        <h2>Newsletter</h2>
         <p>assine e fique por dentro das novidades</p>
       </div>
       <form class="newsletter-form">
-        <input type="text" placeholder="Seu e-mail" />
+        <input type="email" name="email" placeholder="Seu e-mail" aria-label="Seu e-mail" required />
         <button type="submit">Assinar</button>
       </form>
     </section>
+    <!-- Rodapé -->
     <footer class="footer">
       <p>FlexBlog © Todos os direitos reservados.</p>
     </footer>
